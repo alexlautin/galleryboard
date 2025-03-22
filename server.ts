@@ -1,6 +1,20 @@
-import { Server as NetServer } from 'http';
-import { Server as ServerIO } from 'socket.io';
-import { NextApiResponse } from 'next';
+import { Server } from 'socket.io';
+import { createServer } from 'http';
+import express from 'express';
+import cors from 'cors';
+
+const app = express();
+app.use(cors());
+
+const httpServer = createServer(app);
+const io = new Server(httpServer, {
+  cors: {
+    origin: process.env.NODE_ENV === 'production' 
+      ? 'https://your-production-url.vercel.app' 
+      : 'http://localhost:3000',
+    methods: ["GET", "POST"]
+  }
+});
 
 const classrooms = new Map<string, {
   teacherId: string;
@@ -10,17 +24,6 @@ const classrooms = new Map<string, {
 function generateClassCode() {
   return Math.random().toString(36).substring(2, 8).toUpperCase();
 }
-
-if (!global.io) {
-  global.io = new ServerIO(3001, {
-    cors: {
-      origin: "*",
-      methods: ["GET", "POST"]
-    }
-  });
-}
-
-const io = global.io;
 
 io.on('connection', (socket) => {
   console.log('Client connected:', socket.id);
@@ -103,4 +106,9 @@ io.on('connection', (socket) => {
       }
     }
   });
+});
+
+const PORT = process.env.PORT || 3001;
+httpServer.listen(PORT, () => {
+  console.log(`Socket.IO server running on port ${PORT}`);
 }); 
