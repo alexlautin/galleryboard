@@ -35,7 +35,7 @@ export function TeacherDashboard({
 
   return (
     <div className="bg-dots min-h-screen">
-      <header className="border-b bg-background/90 backdrop-blur">
+      <header className="border-b bg-background/90 backdrop-blur-sm">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-4 sm:px-6">
           <div className="flex items-center gap-3 sm:gap-4">
             <LogoMark className="hidden h-9 w-9 sm:block" />
@@ -88,7 +88,7 @@ export function TeacherDashboard({
                 <button
                   type="button"
                   onClick={() => onSelect(student.student_id)}
-                  className="block w-full overflow-hidden rounded-xl border bg-card text-left shadow-board transition hover:-translate-y-0.5 hover:border-brand-ink/40 hover:shadow-float focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="block w-full overflow-hidden rounded-xl border bg-card text-left shadow-board transition hover:-translate-y-0.5 hover:border-brand-ink/40 hover:shadow-float focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
                   aria-label={`Open ${student.displayName}'s board`}
                 >
                   <BoardPreview studentId={student.student_id} classCode={classCode} />
@@ -100,7 +100,7 @@ export function TeacherDashboard({
                 <button
                   type="button"
                   onClick={() => onRemove(student.student_id)}
-                  className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full border bg-card/95 text-muted-foreground shadow-sm transition hover:border-destructive/40 hover:text-destructive focus-visible:opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100"
+                  className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full border bg-card/95 text-muted-foreground shadow-xs transition hover:border-destructive/40 hover:text-destructive focus-visible:opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100"
                   aria-label={`Remove ${student.displayName}`}
                   title="Remove student"
                 >

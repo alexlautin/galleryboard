@@ -45,6 +45,8 @@ export default function Home() {
 
   useEffect(() => {
     if (!isDemoMode()) return;
+    // The demo flag lives in browser storage, so it can only be read after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setDemo(true);
     // Coming from /demo: open the sample room as its teacher
     if (takeDemoEnter()) {
@@ -267,7 +269,7 @@ export default function Home() {
 
   return (
     <div className="bg-dots min-h-screen">
-      <header className="border-b bg-background/90 backdrop-blur">
+      <header className="border-b bg-background/90 backdrop-blur-sm">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <LogoMark className="h-8 w-8 shrink-0" />
