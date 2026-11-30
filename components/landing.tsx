@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { ArrowRight, Github } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { GithubIcon } from '@/components/github-icon';
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/logo';
 import { ClassroomPreview } from '@/components/classroom-preview';
@@ -23,7 +24,7 @@ const STEPS = [
 export function Landing({ demo, rooms }: { demo: boolean; rooms: React.ReactNode }) {
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-40 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/70">
+      <header className="sticky top-0 z-40 bg-background/80 backdrop-blur-sm supports-backdrop-filter:bg-background/70">
         <nav className="container flex h-16 items-center justify-between gap-4">
           <Link href="/" aria-label="GalleryBoard home">
             <Logo />
@@ -52,7 +53,7 @@ export function Landing({ demo, rooms }: { demo: boolean; rooms: React.ReactNode
                   You see{' '}
                   <span className="relative whitespace-nowrap">
                     <span className="relative z-10">their work.</span>
-                    <span className="absolute inset-x-[-0.12em] bottom-[0.1em] -z-0 h-[0.32em] -rotate-1 rounded-sm bg-brand" aria-hidden="true" />
+                    <span className="absolute inset-x-[-0.12em] bottom-[0.1em] z-0 h-[0.32em] -rotate-1 rounded-sm bg-brand" aria-hidden="true" />
                   </span>
                 </span>
               </h1>
@@ -128,7 +129,7 @@ export function Landing({ demo, rooms }: { demo: boolean; rooms: React.ReactNode
             href="https://github.com/alexlautin/galleryboard"
             className="inline-flex items-center gap-1.5 font-medium text-foreground hover:text-brand-ink"
           >
-            <Github className="h-4 w-4" aria-hidden="true" />
+            <GithubIcon className="h-4 w-4" aria-hidden="true" />
             Source on GitHub
           </a>
         </div>

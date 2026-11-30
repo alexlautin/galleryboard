@@ -21,7 +21,7 @@ export function RoomCode({ code, className }: { code: string; className?: string
       type="button"
       onClick={copy}
       className={cn(
-        'group inline-flex items-center gap-2 rounded-lg border bg-card px-3 py-1.5 font-mono text-lg font-semibold tracking-[0.2em] shadow-sm transition-colors hover:bg-muted',
+        'group inline-flex items-center gap-2 rounded-lg border bg-card px-3 py-1.5 font-mono text-lg font-semibold tracking-[0.2em] shadow-xs transition-colors hover:bg-muted',
         className
       )}
       aria-label={`Room code ${code.split('').join(' ')}. Copy`}

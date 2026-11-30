@@ -13,6 +13,8 @@ export function DemoBanner() {
 
   // Re-check on navigation: /demo turns the flag on and then client-navigates home
   useEffect(() => {
+    // The flag lives in browser storage, so it can only be read after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setDemo(isDemoMode());
   }, [pathname]);
 

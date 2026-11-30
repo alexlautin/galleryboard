@@ -33,7 +33,7 @@ export function BoardPreview({ studentId, classCode }: { studentId: string; clas
   }, [studentId, classCode]);
 
   return (
-    <div className="flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-white">
+    <div className="flex aspect-4/3 w-full items-center justify-center overflow-hidden bg-white">
       {preview ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img

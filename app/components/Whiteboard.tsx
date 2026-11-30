@@ -50,7 +50,6 @@ const Whiteboard = forwardRef<HTMLCanvasElement, WhiteboardProps>(({
   readOnly
 }, ref) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const lastSentRef = useRef<number>(Date.now());
   const drawBufferRef = useRef<DrawData[]>([]);
   const [currentStroke, setCurrentStroke] = useState<DrawData | null>(null); // New state for current stroke
 
@@ -65,6 +64,44 @@ const Whiteboard = forwardRef<HTMLCanvasElement, WhiteboardProps>(({
   // Snapshots of the canvas taken before each stroke or clear, for Undo
   const undoStackRef = useRef<ImageData[]>([]);
   const [canUndo, setCanUndo] = useState(false);
+
+  const loadCanvasState = (canvasState: string) => {
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+
+    const img = new Image();
+    img.onload = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0);
+    };
+    img.src = canvasState;
+  };
+
+  const drawOnCanvas = (drawData: DrawData) => {
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx || !drawData?.points?.length) return;
+
+    ctx.beginPath();
+    ctx.moveTo(drawData.points[0].x, drawData.points[0].y);
+    
+    // The board has a white background, so erasing paints white. That keeps
+    // saved snapshots and the teacher's previews free of transparent holes.
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.strokeStyle = drawData.type === 'erase' ? '#ffffff' : drawData.color;
+    ctx.lineWidth = drawData.width || 2;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    for (let i = 1; i < drawData.points.length; i++) {
+      ctx.lineTo(drawData.points[i].x, drawData.points[i].y);
+    }
+    
+    ctx.stroke();
+    ctx.closePath();
+    
+  };
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -129,43 +166,6 @@ const Whiteboard = forwardRef<HTMLCanvasElement, WhiteboardProps>(({
     return unsubscribe;
   }, [classroomId, classCode, studentId, isTeacher, selectedStudentId]);
 
-  const loadCanvasState = (canvasState: string) => {
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext('2d');
-    if (!canvas || !ctx) return;
-
-    const img = new Image();
-    img.onload = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(img, 0, 0);
-    };
-    img.src = canvasState;
-  };
-
-  const drawOnCanvas = (drawData: DrawData) => {
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext('2d');
-    if (!canvas || !ctx || !drawData?.points?.length) return;
-
-    ctx.beginPath();
-    ctx.moveTo(drawData.points[0].x, drawData.points[0].y);
-    
-    // The board has a white background, so erasing paints white. That keeps
-    // saved snapshots and the teacher's previews free of transparent holes.
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.strokeStyle = drawData.type === 'erase' ? '#ffffff' : drawData.color;
-    ctx.lineWidth = drawData.width || 2;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-
-    for (let i = 1; i < drawData.points.length; i++) {
-      ctx.lineTo(drawData.points[i].x, drawData.points[i].y);
-    }
-    
-    ctx.stroke();
-    ctx.closePath();
-    
-  };
 
   const pushUndo = () => {
     const canvas = canvasRef.current;
