@@ -55,7 +55,7 @@ export function ClassroomPreview({ className }: { className?: string }) {
       <div key={round} className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
         {boards.map((b, i) => (
           <figure key={b.name} className="overflow-hidden rounded-lg border bg-muted/40">
-            <div className="aspect-[4/3] bg-white">
+            <div className="aspect-4/3 bg-white">
               <SketchBoard strokes={b.strokes} delay={i * 450} duration={b.live ? 4200 : 2200} />
             </div>
             <figcaption className="flex items-center justify-between gap-2 border-t px-2.5 py-1.5 text-[11px] font-medium text-muted-foreground sm:text-xs">

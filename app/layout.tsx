@@ -4,9 +4,9 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { DemoBanner } from "@/components/demo-banner";
 
-const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
-const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", weight: ["500", "600"] });
+const sans = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", weight: ["500", "600"] });
 
 export const metadata: Metadata = {
   title: "GalleryBoard: a live whiteboard for every student",
