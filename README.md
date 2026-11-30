@@ -14,7 +14,7 @@ GalleryBoard is a collaborative classroom whiteboard platform built with Next.js
 
 ### Prerequisites
 - Node.js (v18+ recommended)
-- npm, yarn, or pnpm
+- pnpm
 - Supabase project (with tables: `classrooms`, `classroom_students`, `drawing_updates`)
 
 ### Installation
@@ -27,10 +27,6 @@ GalleryBoard is a collaborative classroom whiteboard platform built with Next.js
 
 2. **Install dependencies:**
    ```bash
-   npm install
-   # or
-   yarn install
-   # or
    pnpm install
    ```
 
