@@ -1,7 +1,10 @@
 node_modules
-next
-.next
-.next
 .next
 *.tsbuildinfo
 .claude/
+.DS_Store
+
+# Local env files hold secrets and must never be committed
+.env
+.env.*
+!.env.example
